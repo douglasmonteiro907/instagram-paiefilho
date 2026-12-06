@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Publica o proximo item da fila no Instagram (@paiefilhonodigital).
-Uso: python3 publicar.py carrossel|reel [--teste]
+Uso: python3 publicar.py carrossel|reel [--teste] [--slug NOME]  (--slug publica esse item fora da fila)
 --teste: cria os containers e espera o Instagram aceitar, mas NAO publica.
 Variaveis: INSTAGRAM_ACCESS_TOKEN (obrigatoria), IG_USER_ID (obrigatoria),
            REEL_TRIAL (opcional: MANUAL ou SS_PERFORMANCE para Reel de teste).
@@ -71,7 +71,13 @@ def main():
     teste = "--teste" in sys.argv
     if not REPO:
         sys.exit("ERRO: repositorio GitHub nao identificado (sem remote origin)")
-    pend = [s for s in fila("fila-carrosseis.txt" if tipo == "carrossel" else "fila-reels.txt") if s not in publicados()]
+    if "--slug" in sys.argv:
+        slug = sys.argv[sys.argv.index("--slug") + 1]
+        if slug in publicados():
+            sys.exit(f"ERRO: {slug} ja foi publicado")
+        pend = [slug]
+    else:
+        pend = [s for s in fila("fila-carrosseis.txt" if tipo == "carrossel" else "fila-reels.txt") if s not in publicados()]
     if not pend:
         print("FILA VAZIA"); return
     slug = pend[0]
