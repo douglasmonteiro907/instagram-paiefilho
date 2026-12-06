@@ -1,0 +1,40 @@
+name: Publicar no Instagram
+on:
+  schedule:
+    # Horarios em UTC. Brasilia = UTC-3.
+    - cron: "0 15 * * 1,3,5"   # carrossel seg/qua/sex 12h de Brasilia
+    - cron: "0 22 * * *"       # reel todo dia 19h de Brasilia
+  workflow_dispatch:
+    inputs:
+      tipo: { description: "carrossel ou reel", required: true, default: "reel" }
+      teste: { description: "true = nao publica", required: false, default: "false" }
+
+concurrency: { group: publicar-instagram, cancel-in-progress: false }
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decidir tipo
+        id: t
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "tipo=${{ inputs.tipo }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.schedule }}" = "0 15 * * 1,3,5" ]; then echo "tipo=carrossel" >> $GITHUB_OUTPUT
+          else echo "tipo=reel" >> $GITHUB_OUTPUT; fi
+      - name: Publicar
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          REEL_TRIAL: ""
+        run: |
+          ARG=""; [ "${{ inputs.teste }}" = "true" ] && ARG="--teste"
+          python3 publicar.py ${{ steps.t.outputs.tipo }} $ARG
+      - name: Salvar log
+        if: always()
+        run: |
+          git config user.name "publicador-bot"; git config user.email "actions@github.com"
+          git add publicados.log
+          git diff --cached --quiet || { git commit -m "Publicado: $(tail -1 publicados.log | cut -f1)"; \
+            for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && break; sleep $((i*5)); done; }

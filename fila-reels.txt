@@ -1,0 +1,2 @@
+# Um slug por linha, em ordem. Linhas com # sao ignoradas.
+ia-edita-nossos-videos
