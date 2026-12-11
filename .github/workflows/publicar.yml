@@ -3,7 +3,7 @@ on:
   schedule:
     # Horarios em UTC. Brasilia = UTC-3.
     - cron: "0 15 * * 1,3,5"   # carrossel seg/qua/sex 12h de Brasilia
-    - cron: "0 22 * * *"       # reel todo dia 19h de Brasilia
+    # reel: publicado pelas tarefas agendadas do Claude (11h e 18h40), nao pelo Actions
   workflow_dispatch:
     inputs:
       tipo: { description: "carrossel ou reel", required: true, default: "reel" }

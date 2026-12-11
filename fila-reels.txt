@@ -1,2 +1,6 @@
 # Um slug por linha, em ordem. Linhas com # sao ignoradas.
-ia-edita-nossos-videos
+# Publicado pelas tarefas agendadas do Claude: todo dia 11h e 18h40 (Brasilia), o proximo da fila.
+live-google-de-graca
+live-curso-pago
+live-golpe-ver-video
+be-primeira-live
