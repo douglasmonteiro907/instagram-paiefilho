@@ -14,3 +14,5 @@ be-ebook-nao-vendeu
 be-estudar-nao-e-chato
 live-monetizar-youtube
 pai-motivacao-nao-dura
+be-noite-planejando-viagem
+be-madrugada-testando-ia
