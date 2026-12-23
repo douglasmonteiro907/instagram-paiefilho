@@ -60,7 +60,7 @@ tfoot td{border:0;font-weight:700;font-size:18px;color:var(--claro)}
 .selo b{display:block;font-size:52px;line-height:.95}
 .quem{display:grid;gap:28px;align-items:center;max-width:960px;margin:0 auto;text-align:center}
 .quem>img{border-radius:22px;width:100%;max-width:400px;margin:0 auto;border:1px solid rgba(212,175,55,.35)}
-.quem h2{text-align:inherit;margin-bottom:14px}.quem p+p{margin-top:12px}
+.quem h2{text-align:inherit;margin-bottom:14px}.quem h3{color:#F3DE9A;font-size:19px;margin:22px 0 6px}.quem h2+h3{margin-top:0}.quem p{text-wrap:pretty}.quem p+p{margin-top:12px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;font-size:13px;line-height:1.3}
 .nums li{border-top:2px solid var(--ouro);padding-top:12px}
 .nums b{display:block;font-size:clamp(19px,3vw,26px);font-weight:800;color:#F3DE9A;white-space:nowrap;margin-bottom:4px}
