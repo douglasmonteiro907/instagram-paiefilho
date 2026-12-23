@@ -132,8 +132,8 @@ fbq('track','PageView');
 
 <script>
 {
-  // Se este mesmo pixel for ligado também na Kiwify, mude para false: ela dispara o próprio InitiateCheckout e o evento contaria em dobro.
-  const DISPARA_CHECKOUT = true;
+  // O pixel está ligado na Kiwify, que dispara o InitiateCheckout ao abrir o checkout. Deixe false para não contar em dobro.
+  const DISPARA_CHECKOUT = false;
 
   // Leva UTMs, sck e o clique da Meta (s1 = fbc) da URL da página para o checkout.
   const q = new URLSearchParams(location.search);
