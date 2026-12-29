@@ -138,12 +138,12 @@ fbq('track','PageView');
   // O pixel está ligado na Kiwify, que dispara o InitiateCheckout ao abrir o checkout. Deixe false para não contar em dobro.
   const DISPARA_CHECKOUT = false;
 
-  // RASTREIO (igual nas três páginas; padrão em RASTREAMENTO.md): leva a origem da visita para o checkout.
-  // Anúncio que chega só com o número da Meta ganha o nome na frente: "Equipe|1202...".
+  // RASTREIO (igual nas três páginas): leva a origem da visita para o checkout.
+  // Anúncio que chega só com o número da Meta ganha o nome na frente: "nome|número".
   const NOMES = {
-    "120256537133310558": "[TIME 24H] Vendas",
-    "120256537133320558": "Conjunto 01 - Equipe", "120256537133330558": "Equipe",
-    "120256547902080558": "Conjunto 02 - Você dorme", "120256547902100558": "Você dorme"
+    "120256537133310558": "[TIME 24H] Vendas - Time de Conteúdo 24h - R$50/dia",
+    "120256537133320558": "[TIME 24H] Conjunto 01 - Equipe", "120256537133330558": "[TIME 24H] Anúncio 01 - Equipe",
+    "120256547902080558": "[TIME 24H] Conjunto 02 - Você dorme", "120256547902100558": "[TIME 24H] Anúncio 02 - Você dorme"
   };
   const UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"], DIAS = 30 * 864e5;
   const q = new URLSearchParams(location.search);
