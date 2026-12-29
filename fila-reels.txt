@@ -22,5 +22,6 @@ be-balde-de-siri
 be-parar-aos-30
 be-30-minutos-so-pra-logar
 be-crianca-nao-paga-conta
+be-limonada-intercalado
 be-perguntou-eu-nao-sei-nada
 be-perguntou-chatgpt-de-graca
