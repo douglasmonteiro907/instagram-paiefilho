@@ -24,4 +24,6 @@ be-30-minutos-so-pra-logar
 be-crianca-nao-paga-conta
 be-limonada-intercalado
 be-perguntou-eu-nao-sei-nada
+be-limonada-bastidores-1
 be-perguntou-chatgpt-de-graca
+be-limonada-bastidores-2
